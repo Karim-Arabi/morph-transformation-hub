@@ -1,37 +1,47 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { PlayCircle } from "lucide-react";
+import { Clock3, PlayCircle } from "lucide-react";
 import logo from "@/assets/logo.png";
 import FooterSection from "@/components/FooterSection";
 
-type Exercise = { name: string; sets: string; reps: string; videoUrl?: string };
-type Section = { id: string; title: string; exercises: Exercise[] };
+type Exercise = { name: string; instructions: string; videoUrl?: string };
 
-// Replace placeholders with the finalized workout; add videoUrl to make "Watch demo" clickable.
-const placeholder = (n: number): Exercise[] =>
-  Array.from({ length: n }, (_, i) => ({ name: `Exercise ${i + 1}`, sets: "—", reps: "—" }));
+const exercises: Exercise[] = [
+  { name: "Squat to Lateral Leg Raise", instructions: "Place the band just above your knees. Start with your feet hip-width apart. Squat, stand tall and lift one leg out to the side. Alternate sides." },
+  { name: "Banded Lateral Walk", instructions: "Place the band above your knees. Slightly bend your knees and take two steps to one side and two steps back, maintaining tension on the band." },
+  { name: "Lateral Weight Shift", instructions: "Start with your feet wide and the band above your knees. Bend one knee as you shift your weight to that side, then alternate sides." },
+  { name: "Standing Hamstring Curl", instructions: "Place the band under one heel and around the opposite ankle. Bring your heel toward your glutes while keeping your thighs aligned." },
+  { name: "Low Plank Leg Lift", instructions: "Place the band around your ankles and hold a forearm plank with your feet hip-width apart. Maintain tension on the band as you alternate lifting each leg, keeping your hips stable." },
+  { name: "Push-Up to Hand Tap-Outs", instructions: "Place the band around your wrists with your hands shoulder-width apart, maintaining tension. Perform a push-up, then step each hand out to the side and back while holding a strong plank." },
+  { name: "Overhead Band Pass-Through", instructions: "Place the band around your wrists and extend your arms in front of your chest. Maintain outward tension as you bring your arms overhead and behind your head, then return to the starting position." },
+  { name: "Single-Arm Banded Low Row", instructions: "Step into the band with one foot and hinge forward. Grasp the band with your hand on the same side. Pull toward your waist, keeping your elbow close and squeezing your shoulder blade back." },
+  { name: "Single-Arm Triceps Extension", instructions: "Anchor the band against your chest with one hand. With the opposite hand, press the band downward until your arm is straight, keeping your elbow close to your body." },
+  { name: "Banded Bicycle Crunch", instructions: "Place the band around the arches of your feet. Lie on your back and alternate bringing your opposite elbow and knee toward each other while extending the other leg." },
+];
 
-const sections: Section[] = [
-  { id: "warm-up", title: "Warm-Up", exercises: placeholder(3) },
-  { id: "upper-body", title: "Upper Body", exercises: placeholder(3) },
-  { id: "lower-body", title: "Lower Body", exercises: placeholder(3) },
-  { id: "core", title: "Core", exercises: placeholder(3) },
+const warmUp = ["Arm circles", "Standing torso rotations", "Standing hip openers", "Bodyweight squats", "Alternating reverse lunges"];
+const coolDown = ["Standing quadriceps stretch", "Hamstring stretch", "Standing figure-four stretch", "Cross-body shoulder stretch", "Overhead triceps stretch"];
+const sections = [
+  { id: "warm-up", title: "Warm-Up" },
+  { id: "full-body-circuit", title: "Full-Body Circuit" },
+  { id: "cool-down", title: "Cool-Down" },
 ];
 
 const FitnessOnTheGo = () => {
   useEffect(() => {
+    const previousTitle = document.title;
     document.title = "Fitness on the Go | Morph Mind & Body";
     const meta = document.createElement("meta");
     meta.name = "robots";
     meta.content = "noindex, nofollow";
     document.head.appendChild(meta);
-    return () => { meta.remove(); };
+    return () => { meta.remove(); document.title = previousTitle; };
   }, []);
 
   return (
     <main className="bg-background min-h-screen">
-      <header className="flex items-center justify-center px-6 py-6 border-b border-border/20">
-        <Link to="/" className="flex items-center gap-3">
+      <header className="flex items-center justify-center px-5 py-6 border-b border-border/20">
+        <Link to="/" className="flex items-center gap-3 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4">
           <img src={logo} alt="Morph Mind & Body logo" className="h-8 md:h-10 w-auto" />
           <span className="text-lg md:text-2xl font-semibold tracking-wide text-foreground">
             MORPH <span className="text-primary">MIND & BODY</span>
@@ -42,52 +52,83 @@ const FitnessOnTheGo = () => {
       <section className="px-5 py-12 md:py-20">
         <div className="max-w-3xl mx-auto text-center">
           <div className="h-px w-16 bg-primary mx-auto mb-6" />
-          <h1 className="text-4xl md:text-6xl font-bold mb-8">
+          <h1 className="text-4xl md:text-6xl font-bold mb-6">
             <span className="text-gradient">Fitness on the Go</span>
           </h1>
-          <p className="text-lg leading-relaxed text-muted-foreground">
-            [Introduction coming soon]
+          <p className="text-base sm:text-lg leading-relaxed text-muted-foreground">
+            20 minutes · 3 resistance bands · No gym needed
           </p>
+          <div className="mt-8 space-y-4 text-base sm:text-lg leading-relaxed text-muted-foreground">
+            <p className="font-semibold text-foreground">Welcome to Fitness on the Go!</p>
+            <p>Life doesn’t always go according to plan, but that doesn’t mean your fitness goals have to take a back seat.</p>
+            <p>Grab your bands and give me 20 minutes! I’ve designed a full-body workout to help you stay strong, feel great and stay on track wherever life takes you.</p>
+            <p className="text-primary">With love,<br />Mona</p>
+          </div>
         </div>
 
-        <nav aria-label="Workout sections" className="max-w-3xl mx-auto mt-10 grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <nav aria-label="Workout sections" className="max-w-3xl mx-auto mt-10 grid grid-cols-1 sm:grid-cols-3 gap-2">
           {sections.map((s) => (
             <a key={s.id} href={`#${s.id}`}
-              className="text-center px-3 py-3 border border-primary/40 text-xs font-medium tracking-widest uppercase text-primary hover:bg-primary hover:text-primary-foreground transition-colors">
+              className="text-center px-3 py-4 border border-primary/40 text-xs font-medium tracking-widest uppercase text-primary hover:bg-primary hover:text-primary-foreground transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4">
               {s.title}
             </a>
           ))}
         </nav>
 
-        <div className="max-w-3xl mx-auto mt-12 space-y-12">
-          {sections.map((s, idx) => (
-            <section key={s.id} id={s.id} className="scroll-mt-6">
-              <div className="flex items-baseline gap-3 mb-5">
-                <span className="text-sm text-primary font-medium">0{idx + 1}</span>
-                <h2 className="text-2xl md:text-3xl font-bold text-foreground">{s.title}</h2>
-              </div>
-              <ul className="space-y-3">
-                {s.exercises.map((ex, i) => (
-                  <li key={i} className="border border-border/40 bg-card/40 rounded-lg p-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-between">
-                    <div>
-                      <p className="font-semibold text-foreground">{ex.name}</p>
-                      <p className="text-sm text-muted-foreground">Sets: {ex.sets} · Reps: {ex.reps}</p>
-                    </div>
-                    {ex.videoUrl ? (
-                      <a href={ex.videoUrl} target="_blank" rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-sm font-medium text-primary">
-                        <PlayCircle className="h-5 w-5" /> Watch demo
+        <div className="max-w-3xl mx-auto mt-12 space-y-12 md:space-y-16">
+          <section id="warm-up" aria-labelledby="warm-up-title" className="scroll-mt-6 border border-border/40 bg-card/40 rounded-lg p-5 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <h2 id="warm-up-title" className="text-2xl md:text-3xl font-bold text-foreground">Warm-Up</h2>
+              <span className="inline-flex items-center gap-2 text-sm text-primary"><Clock3 aria-hidden="true" className="h-4 w-4" />2 Minutes</span>
+            </div>
+            <p className="text-muted-foreground leading-relaxed">Prepare your body for movement with a combination of:</p>
+            <ul className="list-disc pl-5 mt-4 space-y-2 text-foreground marker:text-primary">
+              {warmUp.map((name) => <li key={name}>{name}</li>)}
+            </ul>
+          </section>
+
+          <section id="full-body-circuit" aria-labelledby="circuit-title" className="scroll-mt-6">
+            <h2 id="circuit-title" className="text-2xl md:text-3xl font-bold text-foreground mb-5">Full-Body Circuit</h2>
+            <div className="border-l-2 border-primary pl-5 space-y-3 text-muted-foreground leading-relaxed mb-8">
+              <p>Perform <strong className="text-foreground font-semibold">10 reps</strong> of each exercise (per side where applicable). Complete <strong className="text-foreground font-semibold">2–3 rounds</strong>, choosing a resistance band appropriate for your fitness level.</p>
+              <p>Aim to flow from one exercise to the next with minimal interruption, resting between rounds.</p>
+            </div>
+            <ol className="space-y-4">
+              {exercises.map((exercise, index) => (
+                <li key={exercise.name} className="border border-border/40 bg-card/40 rounded-lg p-5 sm:p-6">
+                  <div className="flex items-baseline gap-3 mb-3">
+                    <span aria-hidden="true" className="text-sm text-primary font-medium shrink-0">{String(index + 1).padStart(2, "0")}.</span>
+                    <h3 className="text-lg sm:text-xl font-semibold text-foreground">{exercise.name}</h3>
+                  </div>
+                  <p className="text-muted-foreground leading-relaxed">{exercise.instructions}</p>
+                  <div className="mt-4 pt-4 border-t border-border/30">
+                    {exercise.videoUrl ? (
+                      <a href={exercise.videoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Watch demo: ${exercise.name} (opens in a new tab)`}
+                        className="inline-flex items-center gap-2 min-h-11 text-sm font-medium text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4">
+                        <PlayCircle aria-hidden="true" className="h-5 w-5" /> Watch demo
                       </a>
                     ) : (
-                      <span className="inline-flex items-center gap-2 text-sm text-muted-foreground/70">
-                        <PlayCircle className="h-5 w-5" /> Demo coming soon
+                      <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+                        <PlayCircle aria-hidden="true" className="h-5 w-5" /> Demo coming soon
                       </span>
                     )}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section id="cool-down" aria-labelledby="cool-down-title" className="scroll-mt-6 border border-border/40 bg-card/40 rounded-lg p-5 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <h2 id="cool-down-title" className="text-2xl md:text-3xl font-bold text-foreground">Cool-Down</h2>
+              <span className="inline-flex items-center gap-2 text-sm text-primary"><Clock3 aria-hidden="true" className="h-4 w-4" />2 Minutes</span>
+            </div>
+            <p className="text-muted-foreground leading-relaxed">Finish your workout with a few gentle stretches:</p>
+            <ul className="list-disc pl-5 mt-4 space-y-2 text-foreground marker:text-primary">
+              {coolDown.map((name) => <li key={name}>{name}</li>)}
+            </ul>
+            <p className="mt-5 text-muted-foreground leading-relaxed">Breathe deeply and hold each stretch without bouncing.</p>
+          </section>
         </div>
       </section>
 
