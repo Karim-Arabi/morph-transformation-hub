@@ -3,8 +3,12 @@ import { Link } from "react-router-dom";
 import { Clock3, PlayCircle } from "lucide-react";
 import logo from "@/assets/logo.png";
 import FooterSection from "@/components/FooterSection";
+import tricepsOriginal from "@/assets/triceps-original.mov.asset.json";
+import tricepsCanva from "@/assets/triceps-canva.mp4.asset.json";
+import originalPreview from "@/assets/triceps-original-preview.jpg.asset.json";
+import canvaPreview from "@/assets/triceps-canva-preview.jpg.asset.json";
 
-type Exercise = { name: string; instructions: string; videoUrl?: string };
+type Exercise = { name: string; instructions: string; videoUrl?: string; demonstrations?: { label: string; url: string; poster: string }[] };
 
 const exercises: Exercise[] = [
   { name: "Squat to Lateral Leg Raise", instructions: "Place the band just above your knees. Start with your feet hip-width apart. Squat, stand tall and lift one leg out to the side. Alternate sides." },
@@ -15,7 +19,10 @@ const exercises: Exercise[] = [
   { name: "Push-Up to Hand Tap-Outs", instructions: "Place the band around your wrists with your hands shoulder-width apart, maintaining tension. Perform a push-up, then step each hand out to the side and back while holding a strong plank." },
   { name: "Overhead Band Pass-Through", instructions: "Place the band around your wrists and extend your arms in front of your chest. Maintain outward tension as you bring your arms overhead and behind your head, then return to the starting position." },
   { name: "Single-Arm Banded Low Row", instructions: "Step into the band with one foot and hinge forward. Grasp the band with your hand on the same side. Pull toward your waist, keeping your elbow close and squeezing your shoulder blade back." },
-  { name: "Single-Arm Triceps Extension", instructions: "Anchor the band against your chest with one hand. With the opposite hand, press the band downward until your arm is straight, keeping your elbow close to your body." },
+  { name: "Single-Arm Triceps Extension", instructions: "Anchor the band against your chest with one hand. With the opposite hand, press the band downward until your arm is straight, keeping your elbow close to your body.", demonstrations: [
+    { label: "Version 1 · Original", url: tricepsOriginal.url, poster: originalPreview.url },
+    { label: "Version 2 · Canva", url: tricepsCanva.url, poster: canvaPreview.url },
+  ] },
   { name: "Banded Bicycle Crunch", instructions: "Place the band around the arches of your feet. Lie on your back and alternate bringing your opposite elbow and knee toward each other while extending the other leg." },
 ];
 
@@ -102,7 +109,29 @@ const FitnessOnTheGo = () => {
                   </div>
                   <p className="text-muted-foreground leading-relaxed">{exercise.instructions}</p>
                   <div className="mt-4 pt-4 border-t border-border/30">
-                    {exercise.videoUrl ? (
+                    {exercise.demonstrations ? (
+                      <div>
+                        <p className="text-sm text-muted-foreground mb-4">Compare both demonstration versions below.</p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                          {exercise.demonstrations.map((demo) => (
+                            <figure key={demo.label} className="min-w-0">
+                              <figcaption className="text-sm font-medium text-primary mb-3">{demo.label}</figcaption>
+                              <video
+                                controls
+                                playsInline
+                                preload="none"
+                                src={demo.url}
+                                poster={demo.poster}
+                                aria-label={`${exercise.name}: ${demo.label}`}
+                                className="w-full aspect-[9/16] object-contain bg-background rounded-lg border border-border/40"
+                              >
+                                Your browser does not support embedded video. <a href={demo.url}>Open demonstration</a>.
+                              </video>
+                            </figure>
+                          ))}
+                        </div>
+                      </div>
+                    ) : exercise.videoUrl ? (
                       <a href={exercise.videoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Watch demo: ${exercise.name} (opens in a new tab)`}
                         className="inline-flex items-center gap-2 min-h-11 text-sm font-medium text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4">
                         <PlayCircle aria-hidden="true" className="h-5 w-5" /> Watch demo
