@@ -5,5 +5,5 @@
 - [x] Add both supplied Single-Arm Triceps Extension video versions for comparison.
 - [x] Add eight matched exercise demonstrations and mute every video player.
 - [ ] Connect the Push-Up to Hand Tap-Outs demonstration — waiting for the client's video.
-- [ ] Decide whether the unmatched toe-touch clip should join the circuit — waiting for the client's direction.
+- [x] Decide whether the unmatched toe-touch clip should join the circuit — client chose to leave it out.
 - [x] Verify all video playback, muted playback, and desktop/mobile layout.
