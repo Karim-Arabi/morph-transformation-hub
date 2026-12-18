@@ -3,27 +3,60 @@ import { Link } from "react-router-dom";
 import { Clock3, PlayCircle } from "lucide-react";
 import logo from "@/assets/logo.png";
 import FooterSection from "@/components/FooterSection";
+import squatLateralLegRaise from "@/assets/squat-lateral-leg-raise.mov.asset.json";
+import squatLateralLegRaisePreview from "@/assets/squat-lateral-leg-raise-preview.jpg.asset.json";
+import bandedLateralWalk from "@/assets/banded-lateral-walk.mov.asset.json";
+import bandedLateralWalkPreview from "@/assets/banded-lateral-walk-preview.jpg.asset.json";
+import lateralWeightShift from "@/assets/lateral-weight-shift.mov.asset.json";
+import lateralWeightShiftPreview from "@/assets/lateral-weight-shift-preview.jpg.asset.json";
+import standingHamstringCurl from "@/assets/standing-hamstring-curl.mov.asset.json";
+import standingHamstringCurlPreview from "@/assets/standing-hamstring-curl-preview.jpg.asset.json";
+import lowPlankLegLift from "@/assets/low-plank-leg-lift.mov.asset.json";
+import lowPlankLegLiftPreview from "@/assets/low-plank-leg-lift-preview.jpg.asset.json";
+import overheadBandPassThrough from "@/assets/overhead-band-pass-through.mov.asset.json";
+import overheadBandPassThroughPreview from "@/assets/overhead-band-pass-through-preview.jpg.asset.json";
+import singleArmBandedLowRow from "@/assets/single-arm-banded-low-row.mov.asset.json";
+import singleArmBandedLowRowPreview from "@/assets/single-arm-banded-low-row-preview.jpg.asset.json";
 import tricepsOriginal from "@/assets/triceps-original.mov.asset.json";
 import tricepsCanva from "@/assets/triceps-canva.mp4.asset.json";
 import originalPreview from "@/assets/triceps-original-preview.jpg.asset.json";
 import canvaPreview from "@/assets/triceps-canva-preview.jpg.asset.json";
+import bandedBicycleCrunch from "@/assets/banded-bicycle-crunch.mov.asset.json";
+import bandedBicycleCrunchPreview from "@/assets/banded-bicycle-crunch-preview.jpg.asset.json";
 
-type Exercise = { name: string; instructions: string; videoUrl?: string; demonstrations?: { label: string; url: string; poster: string }[] };
+type Demonstration = { label?: string; url: string; poster: string };
+type Exercise = { name: string; instructions: string; videoUrl?: string; demonstrations?: Demonstration[] };
 
 const exercises: Exercise[] = [
-  { name: "Squat to Lateral Leg Raise", instructions: "Place the band just above your knees. Start with your feet hip-width apart. Squat, stand tall and lift one leg out to the side. Alternate sides." },
-  { name: "Banded Lateral Walk", instructions: "Place the band above your knees. Slightly bend your knees and take two steps to one side and two steps back, maintaining tension on the band." },
-  { name: "Lateral Weight Shift", instructions: "Start with your feet wide and the band above your knees. Bend one knee as you shift your weight to that side, then alternate sides." },
-  { name: "Standing Hamstring Curl", instructions: "Place the band under one heel and around the opposite ankle. Bring your heel toward your glutes while keeping your thighs aligned." },
-  { name: "Low Plank Leg Lift", instructions: "Place the band around your ankles and hold a forearm plank with your feet hip-width apart. Maintain tension on the band as you alternate lifting each leg, keeping your hips stable." },
+  { name: "Squat to Lateral Leg Raise", instructions: "Place the band just above your knees. Start with your feet hip-width apart. Squat, stand tall and lift one leg out to the side. Alternate sides.", demonstrations: [
+    { url: squatLateralLegRaise.url, poster: squatLateralLegRaisePreview.url },
+  ] },
+  { name: "Banded Lateral Walk", instructions: "Place the band above your knees. Slightly bend your knees and take two steps to one side and two steps back, maintaining tension on the band.", demonstrations: [
+    { url: bandedLateralWalk.url, poster: bandedLateralWalkPreview.url },
+  ] },
+  { name: "Lateral Weight Shift", instructions: "Start with your feet wide and the band above your knees. Bend one knee as you shift your weight to that side, then alternate sides.", demonstrations: [
+    { url: lateralWeightShift.url, poster: lateralWeightShiftPreview.url },
+  ] },
+  { name: "Standing Hamstring Curl", instructions: "Place the band under one heel and around the opposite ankle. Bring your heel toward your glutes while keeping your thighs aligned.", demonstrations: [
+    { url: standingHamstringCurl.url, poster: standingHamstringCurlPreview.url },
+  ] },
+  { name: "Low Plank Leg Lift", instructions: "Place the band around your ankles and hold a forearm plank with your feet hip-width apart. Maintain tension on the band as you alternate lifting each leg, keeping your hips stable.", demonstrations: [
+    { url: lowPlankLegLift.url, poster: lowPlankLegLiftPreview.url },
+  ] },
   { name: "Push-Up to Hand Tap-Outs", instructions: "Place the band around your wrists with your hands shoulder-width apart, maintaining tension. Perform a push-up, then step each hand out to the side and back while holding a strong plank." },
-  { name: "Overhead Band Pass-Through", instructions: "Place the band around your wrists and extend your arms in front of your chest. Maintain outward tension as you bring your arms overhead and behind your head, then return to the starting position." },
-  { name: "Single-Arm Banded Low Row", instructions: "Step into the band with one foot and hinge forward. Grasp the band with your hand on the same side. Pull toward your waist, keeping your elbow close and squeezing your shoulder blade back." },
+  { name: "Overhead Band Pass-Through", instructions: "Place the band around your wrists and extend your arms in front of your chest. Maintain outward tension as you bring your arms overhead and behind your head, then return to the starting position.", demonstrations: [
+    { url: overheadBandPassThrough.url, poster: overheadBandPassThroughPreview.url },
+  ] },
+  { name: "Single-Arm Banded Low Row", instructions: "Step into the band with one foot and hinge forward. Grasp the band with your hand on the same side. Pull toward your waist, keeping your elbow close and squeezing your shoulder blade back.", demonstrations: [
+    { url: singleArmBandedLowRow.url, poster: singleArmBandedLowRowPreview.url },
+  ] },
   { name: "Single-Arm Triceps Extension", instructions: "Anchor the band against your chest with one hand. With the opposite hand, press the band downward until your arm is straight, keeping your elbow close to your body.", demonstrations: [
     { label: "Version 1 · Original", url: tricepsOriginal.url, poster: originalPreview.url },
     { label: "Version 2 · Canva", url: tricepsCanva.url, poster: canvaPreview.url },
   ] },
-  { name: "Banded Bicycle Crunch", instructions: "Place the band around the arches of your feet. Lie on your back and alternate bringing your opposite elbow and knee toward each other while extending the other leg." },
+  { name: "Banded Bicycle Crunch", instructions: "Place the band around the arches of your feet. Lie on your back and alternate bringing your opposite elbow and knee toward each other while extending the other leg.", demonstrations: [
+    { url: bandedBicycleCrunch.url, poster: bandedBicycleCrunchPreview.url },
+  ] },
 ];
 
 const warmUp = ["Arm circles", "Standing torso rotations", "Standing hip openers", "Bodyweight squats", "Alternating reverse lunges"];
@@ -111,18 +144,21 @@ const FitnessOnTheGo = () => {
                   <div className="mt-4 pt-4 border-t border-border/30">
                     {exercise.demonstrations ? (
                       <div>
-                        <p className="text-sm text-muted-foreground mb-4">Compare both demonstration versions below.</p>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        {exercise.demonstrations.length > 1 && (
+                          <p className="text-sm text-muted-foreground mb-4">Compare both demonstration versions below.</p>
+                        )}
+                        <div className={exercise.demonstrations.length > 1 ? "grid grid-cols-1 sm:grid-cols-2 gap-5" : "mx-auto max-w-sm"}>
                           {exercise.demonstrations.map((demo) => (
-                            <figure key={demo.label} className="min-w-0">
-                              <figcaption className="text-sm font-medium text-primary mb-3">{demo.label}</figcaption>
+                            <figure key={demo.label ?? demo.url} className="min-w-0">
+                              {demo.label && <figcaption className="text-sm font-medium text-primary mb-3">{demo.label}</figcaption>}
                               <video
                                 controls
+                                muted
                                 playsInline
                                 preload="none"
                                 src={demo.url}
                                 poster={demo.poster}
-                                aria-label={`${exercise.name}: ${demo.label}`}
+                                aria-label={`${exercise.name}${demo.label ? `: ${demo.label}` : " demonstration"}`}
                                 className="w-full aspect-[9/16] object-contain bg-background rounded-lg border border-border/40"
                               >
                                 Your browser does not support embedded video. <a href={demo.url}>Open demonstration</a>.
