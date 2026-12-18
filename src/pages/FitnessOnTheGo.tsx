@@ -18,9 +18,7 @@ import overheadBandPassThroughPreview from "@/assets/overhead-band-pass-through-
 import singleArmBandedLowRow from "@/assets/single-arm-banded-low-row.mov.asset.json";
 import singleArmBandedLowRowPreview from "@/assets/single-arm-banded-low-row-preview.jpg.asset.json";
 import tricepsOriginal from "@/assets/triceps-original.mov.asset.json";
-import tricepsCanva from "@/assets/triceps-canva.mp4.asset.json";
 import originalPreview from "@/assets/triceps-original-preview.jpg.asset.json";
-import canvaPreview from "@/assets/triceps-canva-preview.jpg.asset.json";
 import bandedBicycleCrunch from "@/assets/banded-bicycle-crunch.mov.asset.json";
 import bandedBicycleCrunchPreview from "@/assets/banded-bicycle-crunch-preview.jpg.asset.json";
 
@@ -51,8 +49,7 @@ const exercises: Exercise[] = [
     { url: singleArmBandedLowRow.url, poster: singleArmBandedLowRowPreview.url },
   ] },
   { name: "Single-Arm Triceps Extension", instructions: "Anchor the band against your chest with one hand. With the opposite hand, press the band downward until your arm is straight, keeping your elbow close to your body.", demonstrations: [
-    { label: "Version 1 · Original", url: tricepsOriginal.url, poster: originalPreview.url },
-    { label: "Version 2 · Canva", url: tricepsCanva.url, poster: canvaPreview.url },
+    { url: tricepsOriginal.url, poster: originalPreview.url },
   ] },
   { name: "Banded Bicycle Crunch", instructions: "Place the band around the arches of your feet. Lie on your back and alternate bringing your opposite elbow and knee toward each other while extending the other leg.", demonstrations: [
     { url: bandedBicycleCrunch.url, poster: bandedBicycleCrunchPreview.url },
